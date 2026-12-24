@@ -1,0 +1,100 @@
+---
+import Nav from '../components/Nav.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noindex?: boolean;
+}
+const {
+  title = 'Recordplast — Bolsas de plástico para tu negocio',
+  description = 'Fabricamos bolsas de plástico con impresión, de alta y baja densidad, para basura, papelería y comercios. Pide tu cotización por WhatsApp.',
+  ogImage = '/og-image.png',
+  canonical,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://jeancpo.github.io/recordplast';
+const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="Recordplast" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {/* Open Graph */}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_ES" />
+
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <style is:global>
+      :root {
+        --rp-background: #ffffff;
+        --rp-surface: #f7f8fa;
+        --rp-primary: #0e7490;
+        --rp-accent: #f59e0b;
+        --rp-text: #0f172a;
+        --rp-text-muted: #64748b;
+        --rp-border: #e2e8f0;
+        --rp-border-radius: 0.75rem;
+        --rp-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --rp-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      }
+    </style>
+  </head>
+  <body class="antialiased text-rp-text">
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <WhatsAppButton phone="[WHATSAPP]" label="Cotizar por WhatsApp" />
+
+    <footer class="border-t border-rp-border/40 bg-rp-surface">
+      <div class="rp-container py-10 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <svg class="w-6 h-6 text-rp-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2z"/></svg>
+          <span class="font-bold text-lg tracking-tight">Recordplast</span>
+        </div>
+
+        <div class="text-sm text-rp-text-muted space-y-1 md:space-y-0 md:text-right">
+          <p>[DIRECCIÓN]</p>
+          <p>[TELÉFONO]</p>
+          <p>[CORREO]</p>
+          <p class="mt-2 text-xs opacity-60">Horario: [HORARIO]</p>
+        </div>
+
+        <div class="flex gap-3">
+          <a href="https://wa.me/[WHATSAPP]" class="text-rp-text-muted hover:text-rp-primary transition-colors" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3.5c-1.886 0-3.659.671-5.048 1.787a9.85 9.85 0 0 0-2.597 2.597c-1.116 1.389-1.787 3.162-1.787 5.048s.671 3.659 1.787 5.048c1.116 1.389 2.889 2.08 5.048 2.08s3.932-.691 5.048-2.08c1.116-1.389 1.787-3.162 1.787-5.048S22.886 3.5 21 3.5zm-4.023 13.527c-.958.958-2.227 1.38-3.506 1.38-1.279 0-2.549-.422-3.506-1.38l-2.378-2.378c-.958-.958-1.38-2.227-1.38-3.506s.422-2.549 1.38-3.506l1.406-1.406a4.78 4.78 0 0 1 3.506-1.38c1.279 0 2.549.422 3.506 1.38l1.406 1.406c.958.958 1.38 2.227 1.38 3.506s-.422 2.549-1.38 3.506z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="rp-container border-t border-rp-border/20 py-6 text-center text-xs text-rp-text-muted">
+        Recordplast — Bolsas y productos de plástico. Todos los derechos reservados.
+      </div>
+    </footer>
+  </body>
+</html>

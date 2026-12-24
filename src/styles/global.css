@@ -1,1 +1,198 @@
 @import "tailwindcss";
+
+/* ============================================================
+   Recordplast — Design System (tokens de marca)
+   ============================================================ */
+
+/* ─── Tipografía ─── */
+@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap');
+
+/* ─── Colores (6 tokens mínimos + semántica) ─── */
+/* Cambia estos valores para adoptar los colores de la marca. */
+:root {
+  --rp-background: #ffffff;
+  --rp-surface: #f7f8fa;
+  --rp-primary: #0e7490;      /* azul fábrica */
+  --rp-accent: #f59e0b;       /* ámbar */
+  --rp-text: #0f172a;
+  --rp-text-muted: #64748b;
+  --rp-border: #e2e8f0;
+  --rp-success: #16a34a;
+  --rp-warning: #d97706;
+  --rp-danger: #dc2626;
+
+  /* Bordes y sombras */
+  --rp-border-radius: 0.75rem;
+  --rp-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --rp-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --rp-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ─── Tipografía base ─── */
+html {
+  font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  background-color: var(--rp-background);
+  color: var(--rp-text);
+  font-size: 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'MuseoModerno', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 0;
+}
+
+/* ─── Utilidades de diseño ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ─── Animaciones (respetando prefers-reduced-motion) ─── */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rp-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes rp-slide-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rp-pulse-soft {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.6; }
+  }
+
+  .rp-animate-fade-in {
+    animation: rp-fade-in 0.6s ease-out forwards;
+  }
+  .rp-animate-slide-up {
+    animation: rp-slide-up 0.6s ease-out forwards;
+  }
+  .rp-animate-pulse {
+    animation: rp-pulse-soft 2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Botón CTA principal ─── */
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'MuseoModerno', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: var(--rp-border-radius);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rp-btn-primary {
+  background-color: var(--rp-primary);
+  color: #ffffff;
+  padding: 0.85rem 1.5rem;
+  box-shadow: var(--rp-shadow);
+}
+
+.rp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rp-shadow-lg);
+}
+
+.rp-btn-accent {
+  background-color: var(--rp-accent);
+  color: #ffffff;
+  padding: 0.85rem 1.5rem;
+  box-shadow: var(--rp-shadow);
+}
+
+.rp-btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rp-shadow-lg);
+}
+
+.rp-btn-outline {
+  background-color: transparent;
+  color: var(--rp-text);
+  border: 2px solid var(--rp-text);
+  padding: 0.75rem 1.4rem;
+}
+
+.rp-btn-outline:hover {
+  background-color: var(--rp-text);
+  color: #ffffff;
+}
+
+/* ─── Tarjetas ─── */
+.rp-card {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--rp-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--rp-shadow);
+}
+
+/* ─── Enlaces ─── */
+a {
+  color: var(--rp-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ─── Secciones ─── */
+.rp-section {
+  padding: 4rem 1rem;
+}
+
+.rp-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.rp-visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}

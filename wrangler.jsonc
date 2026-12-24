@@ -1,8 +1,6 @@
 {
   "name": "recordplast",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+  "main": "./dist/index.js",
+  "compatibility_flags": ["nodejs_compat"]
 }

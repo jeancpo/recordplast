@@ -1,0 +1,46 @@
+---
+import BagIcon from './BagIcon.astro';
+// Hero con titular, subtítulo y dos CTAs.
+export interface Props {
+  title?: string;
+  subtitle?: string;
+}
+const { title = 'Bolsas de plástico para tu negocio', subtitle = 'Fabricamos bolsas con impresión, de alta y baja densidad, para basura, papelería y más. Pide tu cotización por WhatsApp.' } = Astro.props;
+---
+<section class="relative overflow-hidden rp-animate-fade-in" aria-labelledby="hero-title">
+  <div class="absolute inset-0 -z-10 bg-rp-surface">
+    {/* formas decorativas de bolsas en fondo */}
+    <div class="absolute top-[-10%] left-[-5%] w-64 h-64 bg-rp-accent/10 rounded-full blur-3xl" />
+    <div class="absolute bottom-[-10%] right-[-10%] w-80 h-80 bg-rp-primary/10 rounded-full blur-3xl" />
+  </div>
+
+  <div class="rp-container text-center pt-20 pb-16">
+    <BagIcon icon="bag" size={64} color="var(--rp-primary)" class="mx-auto mb-6" />
+
+    <h1 id="hero-title" class="text-4xl md:text-6xl lg:text-7xl font-bold text-rp-text mb-4 tracking-tight">
+      {title}
+    </h1>
+    <p class="text-lg md:text-xl text-rp-text-muted mb-10 max-w-2xl mx-auto leading-relaxed">
+      {subtitle}
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="https://wa.me/[WHATSAPP]"
+        class="rp-btn rp-btn-primary w-full sm:w-auto"
+        target="_blank"
+        rel="noopener"
+        aria-label="Cotizar por WhatsApp"
+      >
+        Cotizar por WhatsApp
+      </a>
+      <a
+        href="#productos"
+        class="rp-btn rp-btn-outline w-full sm:w-auto"
+        aria-label="Ver productos"
+      >
+        Ver productos
+      </a>
+    </div>
+  </div>
+</section>

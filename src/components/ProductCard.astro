@@ -1,0 +1,38 @@
+---
+import BagIcon from './BagIcon.astro';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+---
+<article
+  class="rp-card group rp-animate-slide-up"
+  style="--animation-order: var(--order, 0)"
+  id={`producto-${product.id}`}
+>
+  <div class="flex items-center gap-3 mb-4">
+    <BagIcon icon={product.icon} size={32} color="var(--rp-primary)" />
+    <span class="text-xs font-bold uppercase tracking-wider text-rp-accent">
+      {product.name}
+    </span>
+  </div>
+  <h3 class="text-xl font-bold text-rp-text mb-2">{product.name}</h3>
+  <p class="text-rp-text-muted mb-4 text-sm leading-relaxed">{product.description}</p>
+  <ul class="space-y-2 mb-6 text-sm text-rp-text">
+    {product.details.map((detail) => (
+      <li class="flex items-start gap-2">
+        <span class="text-rp-accent">▹</span>
+        {detail}
+      </li>
+    ))}
+  </ul>
+  <a
+    href="#personaliza"
+    class="rp-btn rp-btn-outline inline-block text-sm"
+    aria-label="Personalizar {product.name}"
+  >
+    Personalizar esta bolsa
+  </a>
+</article>

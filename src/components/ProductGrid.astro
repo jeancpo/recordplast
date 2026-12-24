@@ -1,0 +1,27 @@
+---
+import ProductCard from './ProductCard.astro';
+import { products } from '../data/products';
+---
+<section id="productos" class="rp-section bg-white">
+  <div class="rp-container">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-rp-text mb-2">Nuestros productos</h2>
+        <p class="text-rp-text-muted">Bolsas y productos de plástico para tu negocio.</p>
+      </div>
+      <a
+        href="#personaliza"
+        class="rp-btn rp-btn-accent self-start md:self-auto"
+        aria-label="Ir a personalizar tu bolsa"
+      >
+        Pedir cotización
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {products.map((product, idx) => (
+        <ProductCard product={product} order={String(idx + 1)} />
+      ))}
+    </div>
+  </div>
+</section>

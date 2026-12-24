@@ -1,0 +1,35 @@
+---
+// Ícono de bolsa en SVG. Variantes por `icon` para dar identidad visual de fábrica de empaques.
+interface Props {
+  icon?: string;
+  size?: number;
+  color?: string;
+}
+const { icon = 'bag', size = 48, color = 'currentColor' } = Astro.props;
+
+const paths: Record<string, string> = {
+  bag: `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9z`,
+  'bag-print': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM6 10h2v2H6zm4 0h2v2h-2zm4 0h2v2h-2z`,
+  'bag-solid': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9z`,
+  'bag-shop': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM4 15h1v-1H4zm6 0h1v-1h-1zm4 0h1v-1h-1z`,
+  'bag-high': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM7 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z`,
+  'bag-low': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM6 10c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1zm4 0c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1zm4 0c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1z`,
+  'bag-trash': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM5 12h1v-1H5zm2 0h1v-1H7zm2 0h1v-1H9z`,
+  'bag-other': `M12 2L2 7v10c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4V7L12 2zm0 2l8 5v8.5c0 1.38-.84 2.57-2 3.16V14c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4.66c-1.16-.59-2-1.78-2-3.16V9zM7 10l1-1 1 1zm2 2l1-1 1 1zm-4-2l1-1 1 1z`,
+};
+
+const d = paths[icon] ?? paths.bag;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke={color}
+  stroke-width="2.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-label={icon}
+>
+  {d && <path d={d} />}
+</svg>

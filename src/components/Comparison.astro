@@ -1,0 +1,32 @@
+---
+import { densityComparison } from '../data/products';
+---
+<section id="comparativa" class="rp-section bg-rp-surface">
+  <div class="rp-container">
+    <div class="text-center mb-12 rp-animate-fade-in">
+      <h2 class="text-3xl font-bold text-rp-text mb-3">{densityComparison.title}</h2>
+      <p class="text-rp-text-muted max-w-xl mx-auto">{densityComparison.intro}</p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-rp-border">
+            <th class="pb-4 text-rp-text-muted text-sm font-semibold uppercase tracking-wider">Característica</th>
+            <th class="pb-4 text-rp-text-muted text-sm font-semibold uppercase tracking-wider">Alta densidad</th>
+            <th class="pb-4 text-rp-text-muted text-sm font-semibold uppercase tracking-wider">Baja densidad</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-rp-border/50">
+          {densityComparison.rows.map((row) => (
+            <tr class="rp-animate-slide-up" style="--animation-order: '2'">
+              <td class="py-4 text-rp-text font-medium">{row.feature}</td>
+              <td class="py-4 text-rp-text-muted">{row.high}</td>
+              <td class="py-4 text-rp-text-muted">{row.low}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+const steps = [
+  { number: '01', title: 'Cotización', text: 'Escríbenos por WhatsApp con tu producto, medida y cantidad.' },
+  { number: '02', title: 'Diseño', text: 'Definimos el diseño, color y si llevará impresión o no.' },
+  { number: '03', title: 'Producción', text: 'Fabricamos tus bolsas con los materiales acordados.' },
+  { number: '04', title: 'Entrega', text: 'Recibe tu pedido y comienza a usarlo en tu negocio.' },
+];
+---
+<section id="como-pedir" class="rp-section bg-rp-surface">
+  <div class="rp-container">
+    <div class="text-center mb-14 rp-animate-fade-in">
+      <h2 class="text-3xl font-bold text-rp-text mb-3">Cómo pedir tus bolsas</h2>
+      <p class="text-rp-text-muted max-w-xl mx-auto">Cuatro pasos simples, sin letra chica.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {steps.map((step, i) => (
+        <div
+          class="text-center rp-animate-slide-up"
+          style="--animation-order: String(i + 3)"
+        >
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-full bg-rp-primary text-white font-bold text-lg flex items-center justify-center">
+              {step.number}
+            </span>
+          </div>
+          <h3 class="text-lg font-bold text-rp-text mb-2">{step.title}</h3>
+          <p class="text-rp-text-muted text-sm leading-relaxed">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

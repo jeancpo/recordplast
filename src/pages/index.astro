@@ -1,16 +1,24 @@
 ---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Comparison from '../components/Comparison.astro';
+import CustomizeForm from '../components/CustomizeForm.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Faq from '../components/Faq.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Recordplast — Bolsas de plástico con impresión, alta y baja densidad"
+  description="Fabricamos bolsas de plástico con impresión (logo del cliente), unicolor, para papelería y comercios, de alta y baja densidad, y para basura y papelera. Pide tu cotización por WhatsApp."
+  canonical="/"
+>
+  <Hero
+    title="Bolsas de plástico para tu negocio"
+    subtitle="Fabricamos bolsas con impresión, de alta y baja densidad, para basura, papelería y comercios. Pide tu cotización por WhatsApp."
+  />
+  <ProductGrid />
+  <Comparison />
+  <CustomizeForm />
+  <HowItWorks />
+  <Faq />
+</Base>

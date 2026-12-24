@@ -1,0 +1,125 @@
+---
+import { contact } from '../data/contact';
+
+interface Props {
+  product?: string;
+}
+const { product } = Astro.props;
+
+const types = ['Con impresión', 'Unicolor'];
+const colors = ['Transparente', 'Blanco', 'Negro', 'Azul', 'Rojo', 'Verde', 'Amarillo', 'Otro'];
+const sizes = ['Pequeña', 'Mediana', 'Grande', 'Extra grande', 'Medida personalizada'];
+const quantities = ['100', '250', '500', '1000', '2000', '5000', 'Otra cantidad'];
+const printing = ['Sí', 'No'];
+---
+<section id="personaliza" class="rp-section bg-white">
+  <div class="rp-container max-w-3xl">
+    <div class="text-center mb-12 rp-animate-fade-in">
+      <h2 class="text-3xl font-bold text-rp-text mb-3">Personaliza tu bolsa</h2>
+      <p class="text-rp-text-muted">Elige tipo, color, medida y cantidad. Sin compromiso.</p>
+    </div>
+
+    <form
+      action={contact.whatsappMessage}
+      method="GET"
+      target="_blank"
+      rel="noopener"
+      class="space-y-6 rp-card p-6 md:p-8 rp-animate-slide-up"
+      novalidate
+    >
+      <input
+        type="hidden"
+        name="phone"
+        value={contact.whatsapp}
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">Producto</label>
+          <select
+            name="product"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            <option value="" disabled>Selecciona un producto</option>
+            {['Bolsas con impresión', 'Bolsas unicolor', 'Bolsas para papelería y comercios', 'Bolsas de alta densidad', 'Bolsas de baja densidad', 'Bolsas para basura y papelera', 'Otros productos de plástico'].map((opt) => (
+              <option value={opt} selected={product === opt}>{opt}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">Tipo</label>
+          <select
+            name="type"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            {types.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">Color</label>
+          <select
+            name="color"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            {colors.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">Medida</label>
+          <select
+            name="size"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            {sizes.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">Cantidad</label>
+          <select
+            name="quantity"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            {quantities.map((q) => <option value={q}>{q}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-rp-text mb-2">¿Con impresión?</label>
+          <select
+            name="printing"
+            class="w-full px-3 py-2.5 border border-rp-border rounded-lg bg-white focus:ring-2 focus:ring-rp-primary outline-none"
+            required
+          >
+            {printing.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-4">
+        <button
+          type="submit"
+          class="rp-btn rp-btn-primary w-full md:w-auto"
+          aria-label="Enviar cotización por WhatsApp"
+        >
+          Enviar cotización por WhatsApp
+        </button>
+        <p class="mt-3 text-xs text-rp-text-muted">
+          Se abrirá WhatsApp con el mensaje ya redactado. No se guarda nada en servidores.
+        </p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+import BagIcon from './BagIcon.astro';
+// Menú de anclas para la única página del sitio.
+const links = [
+  { href: '#productos', label: 'Productos' },
+  { href: '#comparativa', label: 'Comparativa' },
+  { href: '#personaliza', label: 'Personaliza' },
+  { href: '#como-pedir', label: 'Cómo pedir' },
+  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+<nav
+  class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur border-b border-rp-border/60"
+  aria-label="Menú principal"
+>
+  <div class="rp-container flex items-center justify-between h-16">
+    <a
+      href="#"
+      class="rp-btn rp-btn-primary flex items-center gap-2 rp-animate-fade-in"
+      style="--animation-order: 0"
+      aria-label="Recordplast - Inicio"
+    >
+      <BagIcon icon="bag" size={26} />
+      <span class="font-bold text-xl tracking-tight">Recordplast</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6 rp-animate-fade-in" style="--animation-order: 1">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-rp-text font-medium text-sm hover:text-rp-accent transition-colors hover:no-underline"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="https://wa.me/[WHATSAPP]"
+        class="rp-btn rp-btn-accent hidden sm:flex items-center gap-2"
+        target="_blank"
+        rel="noopener"
+        aria-label="Cotizar por WhatsApp"
+      >
+        <span>Cotizar</span>
+      </a>
+    </div>
+
+    <button
+      class="md:hidden p-2 text-rp-text hover:text-rp-accent"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <svg
+        class="w-6 h-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+</nav>
