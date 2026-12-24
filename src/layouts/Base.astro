@@ -1,4 +1,5 @@
 ---
+import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 
@@ -17,7 +18,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteUrl = 'https://jeancpo.github.io/recordplast';
+const siteUrl = 'https://recordplast.jcprock.workers.dev';
 const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
 ---
 <!DOCTYPE html>
