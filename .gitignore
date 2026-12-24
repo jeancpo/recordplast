@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 .wrangler/
 worker-configuration.d.ts
+
+# Cloudflare local state and build output (not to be committed)
+.cloudflare/
